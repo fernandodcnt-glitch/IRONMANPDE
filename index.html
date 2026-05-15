@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EQUIPO HOMBRE DE HIERRO · Punta del Este</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,600;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #060a0f;
+    --surface: #0d1520;
+    --surface2: #111d2e;
+    --border: rgba(0,200,255,0.12);
+    --accent: #00c8ff;
+    --accent2: #ff4d6d;
+    --accent3: #39ff82;
+    --gold: #f5c842;
+    --text: #e8f4ff;
+    --muted: rgba(232,244,255,0.45);
+    --swim: #00c8ff;
+    --bike: #f5c842;
+    --run: #ff4d6d;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* BG animated */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 50% -20%, rgba(0,200,255,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 100% 80%, rgba(255,77,109,0.06) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(6,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    height: 56px;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-right: auto;
+  }
+  .nav-tabs {
+    display: flex;
+    gap: 0;
+  }
+  .nav-tab {
+    padding: 0 1.1rem;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-tab:hover { color: var(--text); }
+  .nav-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* SECTIONS */
+  .section { display: none; position: relative; z-index: 1; }
+  .section.active { display: block; }
+
+  /* HERO */
+  .hero {
+    min-height: calc(100vh - 56px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+    text-align: center;
+    position: relative;
+  }
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s forwards;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 14vw, 12rem);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.4s forwards;
+  }
+  .hero-title span { color: var(--accent); }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 500px;
+    line-height: 1.6;
+    margin-bottom: 3rem;
+    font-style: italic;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.6s forwards;
+  }
+
+  /* COUNTDOWN */
+  .countdown-wrap {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    margin-bottom: 3.5rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.8s forwards;
+  }
+  .cd-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 80px;
+  }
+  .cd-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    line-height: 1;
+    color: var(--accent);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+  }
+  .cd-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.5rem;
+  }
+
+  /* TEAM CARDS */
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    max-width: 800px;
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeUp 0.7s 1s forwards;
+  }
+  .team-card {
+    background: var(--surface);
+    padding: 1.5rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    border-right: 1px solid var(--border);
+  }
+  .team-card:last-child { border-right: none; }
+  .tc-icon { font-size: 2rem; }
+  .tc-disc {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .tc-name {
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  .tc-dist {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    line-height: 1;
+  }
+  .swim-color { color: var(--swim); }
+  .bike-color { color: var(--bike); }
+  .run-color  { color: var(--run); }
+
+  /* SECTIONS WRAPPER */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 3rem 2rem 6rem;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.25rem;
+    line-height: 1;
+  }
+  .section-sub {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-bottom: 2.5rem;
+    font-style: italic;
+  }
+
+  /* CARDS GENERIC */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+  }
+  .card p { color: var(--muted); line-height: 1.6; font-size: 0.9rem; }
+  .card a { color: var(--accent); text-decoration: none; }
+  .card a:hover { text-decoration: underline; }
+
+  /* INFO GRID */
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media(max-width:600px){ .info-grid { grid-template-columns: 1fr; } }
+
+  /* BADGE */
+  .badge {
+    display: inline-block;
+    padding: 0.2rem 0.7rem;
+    border-radius: 4px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+  .badge-swim { background: rgba(0,200,255,0.15); color: var(--swim); }
+  .badge-bike { background: rgba(245,200,66,0.15); color: var(--bike); }
+  .badge-run  { background: rgba(255,77,109,0.15); color: var(--run); }
+  .badge-info { background: rgba(57,255,130,0.12); color: var(--accent3); }
+  .badge-warn { background: rgba(245,200,66,0.12); color: var(--gold); }
+
+  /* BUDGET */
+  .budget-table { width: 100%; border-collapse: collapse; }
+  .budget-table th {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .budget-table td {
+    padding: 0.75rem 0.8rem;
+    font-size: 0.88rem;
+    border-bottom: 1px solid rgba(0,200,255,0.05);
+    vertical-align: top;
+  }
+  .budget-table tr:last-child td { border-bottom: none; }
+  .budget-table .total-row td {
+    font-weight: 600;
+    color: var(--accent);
+    font-family: 'Space Mono', monospace;
+    border-top: 1px solid var(--border);
+    font-size: 1rem;
+  }
+  .amount { font-family: 'Space Mono', monospace; text-align: right; }
+  .budget-note { color: var(--muted); font-size: 0.78rem; }
+
+  /* PRODE */
+  .prode-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+  @media(max-width:640px){ .prode-grid { grid-template-columns: 1fr; } }
+  
+  .prode-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem;
+  }
+  .prode-card h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.3rem;
+  }
+  .prode-discipline {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+  
+  .input-group { margin-bottom: 0.8rem; }
+  .input-label {
+    display: block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.35rem;
+  }
+  .time-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: 'Space Mono', monospace;
+    font-size: 1.1rem;
+    padding: 0.5rem 0.7rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .time-input:focus { border-color: var(--accent); }
+  .time-hint { font-size: 0.68rem; color: var(--muted); margin-top: 0.3rem; font-style: italic; }
+
+  /* RESULTS */
+  .results-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-top: 1rem;
+  }
+  .results-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .results-row:last-child { border-bottom: none; }
+  .results-label { font-size: 0.85rem; color: var(--muted); }
+  .results-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.05em;
+  }
+  .results-total {
+    margin-top: 1.5rem;
+    text-align: center;
+  }
+  .results-total-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  .results-total-time {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  /* COMPARACION */
+  .comp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem; }
+  @media(max-width:600px){ .comp-grid { grid-template-columns: 1fr; } }
+  .comp-col-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  /* FOTOS */
+  .foto-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+  .foto-item {
+    aspect-ratio: 1;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .foto-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+  }
+  .foto-item:hover img { transform: scale(1.05); }
+  .foto-item .foto-del {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background: rgba(255,77,109,0.85);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+  }
+  .foto-item:hover .foto-del { display: flex; }
+  .foto-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(6,10,15,0.8);
+    padding: 0.4rem 0.6rem;
+    font-size: 0.72rem;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .foto-empty {
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: 3rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  .foto-empty-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+
+  .upload-btn {
+    background: var(--accent);
+    color: var(--bg);
+    border: none;
+    border-radius: 8px;
+    padding: 0.75rem 1.5rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .upload-btn:hover { opacity: 0.85; }
+  .upload-btn-ghost {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+  }
+
+  /* MODAL FOTO */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-img { max-width: 90vw; max-height: 90vh; border-radius: 8px; }
+  .modal-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+    background: none;
+    border: none;
+    line-height: 1;
+  }
+
+  /* POST CARRERA */
+  .real-input-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  @media(max-width:640px){ .real-input-row { grid-template-columns: 1fr; } }
+  
+  .comp-bar-wrap { margin: 0.5rem 0 1.5rem; }
+  .comp-bar-label-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+  }
+  .comp-bar-track {
+    height: 8px;
+    background: var(--surface2);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+  .comp-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.5s;
+  }
+  .bar-prode { background: var(--accent); opacity: 0.5; }
+  .bar-real  { background: var(--accent3); }
+  .bar-avg   { background: var(--gold); opacity: 0.7; }
+
+  /* BTN */
+  .btn {
+    background: var(--accent);
+    color: var(--bg);
+    border: none;
+    border-radius: 8px;
+    padding: 0.7rem 1.4rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    margin-top: 0.5rem;
+  }
+  .btn:hover { opacity: 0.85; }
+  .btn-red { background: var(--accent2); }
+  .btn-green { background: var(--accent3); color: #060a0f; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* DIVIDER */
+  .divider {
+    width: 40px;
+    height: 3px;
+    background: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  /* LINK CARD */
+  .link-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--surface2);
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    text-decoration: none;
+    color: var(--text);
+    border: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .link-row:hover { border-color: var(--border); }
+  .link-icon { font-size: 1.4rem; }
+  .link-info { flex: 1; }
+  .link-title { font-weight: 600; font-size: 0.9rem; }
+  .link-desc { font-size: 0.78rem; color: var(--muted); }
+  .link-arr { color: var(--accent); font-size: 1.1rem; }
+
+  /* Timeline */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 8px;
+    bottom: 0;
+    width: 2px;
+    background: var(--border);
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 1.5rem;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -1.65rem;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2px solid var(--accent);
+  }
+  .tl-date {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+  }
+  .tl-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.2rem; }
+  .tl-body { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+
+  /* Highlight box */
+  .highlight-box {
+    background: rgba(0,200,255,0.06);
+    border: 1px solid rgba(0,200,255,0.2);
+    border-radius: 10px;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .highlight-box h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.3rem;
+  }
+
+  /* Stat row */
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem;
+  }
+  .stat-row:last-child { border-bottom: none; }
+  .stat-val {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.9rem;
+  }
+
+  /* Compare section heading */
+  .comp-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.8rem;
+  }
+  .comp-dot { width: 10px; height: 10px; border-radius: 50%; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">⚡ HOMBRE DE HIERRO</div>
+  <div class="nav-tabs">
+    <div class="nav-tab active" onclick="showSection('home')">Inicio</div>
+    <div class="nav-tab" onclick="showSection('logistica')">Logística</div>
+    <div class="nav-tab" onclick="showSection('presupuesto')">Presupuesto</div>
+    <div class="nav-tab" onclick="showSection('prode')">Prode</div>
+    <div class="nav-tab" onclick="showSection('postcarrera')">Post Carrera</div>
+    <div class="nav-tab" onclick="showSection('fotos')">Fotos</div>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div class="section active" id="section-home">
+  <div class="hero">
+    <div class="hero-eyebrow">🏊 🚴 🏃 · Punta del Este, Uruguay</div>
+    <div class="hero-title">IRONMAN<br><span>70.3</span></div>
+    <div class="hero-sub">Fer nada. Maxi pedalea. Vicente corre.<br>Un equipo. Una carrera. Todo o nada.</div>
+
+    <div class="countdown-wrap" id="countdown">
+      <div class="cd-block"><div class="cd-num" id="cd-days">--</div><div class="cd-label">Días</div></div>
+      <div class="cd-block"><div class="cd-num" id="cd-hours">--</div><div class="cd-label">Horas</div></div>
+      <div class="cd-block"><div class="cd-num" id="cd-mins">--</div><div class="cd-label">Min</div></div>
+      <div class="cd-block"><div class="cd-num" id="cd-secs">--</div><div class="cd-label">Seg</div></div>
+    </div>
+
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="tc-icon">🏊</div>
+        <div class="tc-disc swim-color">NATACIÓN</div>
+        <div class="tc-name">Fer D'Acunto</div>
+        <div class="tc-dist swim-color">1.9 KM</div>
+      </div>
+      <div class="team-card">
+        <div class="tc-icon">🚴</div>
+        <div class="tc-disc bike-color">CICLISMO</div>
+        <div class="tc-name">Maxi Kippes</div>
+        <div class="tc-dist bike-color">90 KM</div>
+      </div>
+      <div class="team-card">
+        <div class="tc-icon">🏃</div>
+        <div class="tc-disc run-color">RUNNING</div>
+        <div class="tc-name">Vicente Campos</div>
+        <div class="tc-dist run-color">21 KM</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGÍSTICA -->
+<div class="section" id="section-logistica">
+  <div class="container">
+    <div class="section-title">LOGÍSTICA</div>
+    <div class="section-sub">Todo lo que necesitás saber para llegar, alojarte y competir</div>
+
+    <div class="info-grid">
+      <div>
+        <div class="card">
+          <div class="badge badge-info">📅 Fecha</div>
+          <h3>Ironman 70.3 PDE</h3>
+          <p>La próxima edición se espera para <strong style="color:var(--text)">marzo 2027</strong> (la edición 2026 fue el 8 de marzo). Confirmá la fecha oficial en el sitio de Ironman una vez anunciada.</p>
+        </div>
+        
+        <div class="card">
+          <div class="badge badge-swim">🗺️ Circuito</div>
+          <h3>Recorrido</h3>
+          <div class="stat-row"><span>🏊 Natación</span><span class="stat-val swim-color">1.9 km · Playa Mansa</span></div>
+          <div class="stat-row"><span>🚴 Ciclismo</span><span class="stat-val bike-color">90 km · Ruta costera</span></div>
+          <div class="stat-row"><span>🏃 Running</span><span class="stat-val run-color">21.1 km · Rambla</span></div>
+          <div class="stat-row"><span>⏱️ Límite</span><span class="stat-val">8 hs 30 min</span></div>
+        </div>
+
+        <div class="card">
+          <div class="badge badge-warn">⚡ Inscripción</div>
+          <h3>Registro del Equipo</h3>
+          <p>Inscribirse como <strong style="color:var(--text)">Relay Team</strong> en el sitio oficial. Cada atleta necesita su propio dorsal. La inscripción se abre generalmente 12–18 meses antes.</p>
+          <br>
+          <a class="link-row" href="https://www.ironman.com/im703-punta-del-este" target="_blank" style="margin-top:0.5rem">
+            <span class="link-icon">🔗</span>
+            <div class="link-info"><div class="link-title">ironman.com · Punta del Este</div><div class="link-desc">Sitio oficial · inscripción y reglamento</div></div>
+            <span class="link-arr">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="badge badge-info">🛳️ Buquebus</div>
+          <h3>Cómo llegar</h3>
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-date">Buenos Aires</div>
+              <div class="tl-title">Terminal Buquebus</div>
+              <div class="tl-body">Av. Antártida Argentina 821, Puerto Madero. Recomendable salir 2 hs antes.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-date">~3 hs de viaje</div>
+              <div class="tl-title">Ferry directo a Punta del Este</div>
+              <div class="tl-body">Buquebus opera la ruta directa BUE–PDE. Precio aprox <strong style="color:var(--text)">USD 80–130 x persona</strong> ida, según anticipación.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-date">PDE</div>
+              <div class="tl-title">Terminal Punta del Este</div>
+              <div class="tl-body">Bajás directo en la ciudad. Recomendamos alquilar auto para moverse con las bicicletas y el equipaje.</div>
+            </div>
+          </div>
+          <a class="link-row" href="https://www.buquebus.com" target="_blank">
+            <span class="link-icon">⛴️</span>
+            <div class="link-info"><div class="link-title">buquebus.com</div><div class="link-desc">Reservar pasajes · revisar horarios</div></div>
+            <span class="link-arr">→</span>
+          </a>
+        </div>
+
+        <div class="card">
+          <div class="badge badge-bike">🏨 Hospedaje</div>
+          <h3>Dónde alojarse</h3>
+          <p style="margin-bottom:0.8rem">Durante el Ironman los hoteles se llenan <strong style="color:var(--text)">muy rápido</strong>. Reservar con al menos 6 meses de anticipación.</p>
+          <div class="stat-row"><span>🏡 Airbnb / Alquiler temporario</span><span class="stat-val" style="color:var(--accent3)">Recomendado</span></div>
+          <div class="stat-row"><span>🏨 Hotel céntrico (3★)</span><span class="stat-val">USD 150–250/noche</span></div>
+          <div class="stat-row"><span>🏨 Hotel frente al mar (4★)</span><span class="stat-val">USD 300–500/noche</span></div>
+          <div class="stat-row"><span>📅 Noches estimadas</span><span class="stat-val">3–4 noches</span></div>
+          <br>
+          <p style="color:var(--muted);font-size:0.8rem">💡 Tip: buscar en Booking o Airbnb con las fechas exactas de la carrera ni bien se confirme la fecha oficial.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRESUPUESTO -->
+<div class="section" id="section-presupuesto">
+  <div class="container">
+    <div class="section-title">PRESUPUESTO</div>
+    <div class="section-sub">Estimado por persona · valores orientativos en USD</div>
+
+    <div class="card">
+      <table class="budget-table">
+        <thead>
+          <tr>
+            <th>Concepto</th>
+            <th>Detalle</th>
+            <th class="amount">USD est.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Inscripción Relay</strong><br><span class="budget-note">Por equipo · se divide entre 3</span></td>
+            <td>Inscripción IRONMAN 70.3 Relay Team</td>
+            <td class="amount">~370<br><span class="budget-note">~123 c/u</span></td>
+          </tr>
+          <tr>
+            <td><strong>Buquebus (ida y vuelta)</strong><br><span class="budget-note">Por persona</span></td>
+            <td>Ferry BUE–PDE directo</td>
+            <td class="amount">~220</td>
+          </tr>
+          <tr>
+            <td><strong>Hospedaje</strong><br><span class="budget-note">Por persona · 3 noches</span></td>
+            <td>Airbnb o hotel compartido entre los 3</td>
+            <td class="amount">~200</td>
+          </tr>
+          <tr>
+            <td><strong>Alquiler auto</strong><br><span class="budget-note">Por persona · 4 días</span></td>
+            <td>Necesario para bicicletas y traslados</td>
+            <td class="amount">~60</td>
+          </tr>
+          <tr>
+            <td><strong>Comidas y bebidas</strong><br><span class="budget-note">Por persona · 3–4 días</span></td>
+            <td>Previo + carbo-loading + post-carrera festejo</td>
+            <td class="amount">~150</td>
+          </tr>
+          <tr>
+            <td><strong>Equipamiento extras</strong><br><span class="budget-note">Variable</span></td>
+            <td>Neoprene, nutrición, accesorios</td>
+            <td class="amount">~80</td>
+          </tr>
+          <tr>
+            <td><strong>Seguros / salud</strong><br><span class="budget-note">Por persona</span></td>
+            <td>Seguro de viaje + médico deportivo</td>
+            <td class="amount">~40</td>
+          </tr>
+          <tr>
+            <td><strong>Imprevistos</strong><br><span class="budget-note">10%</span></td>
+            <td>Buffer</td>
+            <td class="amount">~80</td>
+          </tr>
+          <tr class="total-row">
+            <td colspan="2">TOTAL ESTIMADO POR PERSONA</td>
+            <td class="amount">≈ USD 850–1.000</td>
+          </tr>
+          <tr class="total-row">
+            <td colspan="2">TOTAL EQUIPO (3 personas)</td>
+            <td class="amount">≈ USD 2.550–3.000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="highlight-box" style="background:rgba(245,200,66,0.06);border-color:rgba(245,200,66,0.2)">
+      <h4>⚡ Consejo</h4>
+      <p style="font-size:0.85rem;color:var(--muted)">Los valores son estimados para la edición 2027. Inscripción y ferry conviene reservarlos con la mayor anticipación posible — suben mucho cerca de la fecha. Hospedaje compartido entre los 3 baja bastante el costo individual.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PRODE -->
+<div class="section" id="section-prode">
+  <div class="container">
+    <div class="section-title">PRODE</div>
+    <div class="section-sub">Pongan sus tiempos estimados y veamos quién la pega</div>
+
+    <div class="prode-grid">
+      <div class="prode-card" style="border-top: 2px solid var(--swim)">
+        <div class="badge badge-swim">🏊 Natación</div>
+        <h4>Fer D'Acunto</h4>
+        <div class="prode-discipline">1.9 km · Playa Mansa</div>
+        <div class="input-group">
+          <label class="input-label">Tiempo estimado</label>
+          <input class="time-input" id="p-swim" type="text" placeholder="00:35:00" oninput="calcProde()">
+          <div class="time-hint">Formato HH:MM:SS · Promedio general: ~35–45 min</div>
+        </div>
+      </div>
+
+      <div class="prode-card" style="border-top: 2px solid var(--bike)">
+        <div class="badge badge-bike">🚴 Ciclismo</div>
+        <h4>Maxi Kippes</h4>
+        <div class="prode-discipline">90 km · Ruta costera</div>
+        <div class="input-group">
+          <label class="input-label">Tiempo estimado</label>
+          <input class="time-input" id="p-bike" type="text" placeholder="02:45:00" oninput="calcProde()">
+          <div class="time-hint">Formato HH:MM:SS · Promedio general: ~2:45–3:15 hs</div>
+        </div>
+      </div>
+
+      <div class="prode-card" style="border-top: 2px solid var(--run)">
+        <div class="badge badge-run">🏃 Running</div>
+        <h4>Vicente Campos</h4>
+        <div class="prode-discipline">21.1 km · Rambla</div>
+        <div class="input-group">
+          <label class="input-label">Tiempo estimado</label>
+          <input class="time-input" id="p-run" type="text" placeholder="01:55:00" oninput="calcProde()">
+          <div class="time-hint">Formato HH:MM:SS · Promedio general: ~1:55–2:20 hs</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="results-box" id="prode-results">
+      <div class="results-row">
+        <div>
+          <div class="results-label">🏊 Fer · Natación</div>
+        </div>
+        <div class="results-value swim-color" id="r-swim">--:--:--</div>
+      </div>
+      <div class="results-row">
+        <div>
+          <div class="results-label">🚴 Maxi · Ciclismo</div>
+        </div>
+        <div class="results-value bike-color" id="r-bike">--:--:--</div>
+      </div>
+      <div class="results-row">
+        <div>
+          <div class="results-label">🏃 Vicente · Running</div>
+        </div>
+        <div class="results-value run-color" id="r-run">--:--:--</div>
+      </div>
+      <div class="results-row">
+        <div><div class="results-label">⚙️ Transiciones estimadas</div></div>
+        <div class="results-value" style="color:var(--muted);font-size:1.2rem">+08:00</div>
+      </div>
+
+      <div class="results-total">
+        <div class="results-total-label">⏱️ Tiempo total del equipo</div>
+        <div class="results-total-time" id="r-total">--:--:--</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:1.5rem">
+      <div class="badge badge-info">📊 Medias generales · Relay Teams</div>
+      <h3>Referencia histórica</h3>
+      <p style="margin-bottom:1rem;font-size:0.8rem">Basado en resultados históricos del Ironman 70.3 Punta del Este.</p>
+      <div class="stat-row"><span>🏊 Natación promedio relay</span><span class="stat-val swim-color">~00:38:00</span></div>
+      <div class="stat-row"><span>🚴 Ciclismo promedio relay</span><span class="stat-val bike-color">~02:55:00</span></div>
+      <div class="stat-row"><span>🏃 Running promedio relay</span><span class="stat-val run-color">~02:10:00</span></div>
+      <div class="stat-row"><span>⚙️ Transiciones (est.)</span><span class="stat-val">~00:08:00</span></div>
+      <div class="stat-row"><span><strong>Total promedio equipo relay</strong></span><span class="stat-val" style="color:var(--accent)"><strong>~05:51:00</strong></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- POST CARRERA -->
+<div class="section" id="section-postcarrera">
+  <div class="container">
+    <div class="section-title">POST CARRERA</div>
+    <div class="section-sub">Completá con los tiempos reales y compará con el prode y las medias</div>
+
+    <div class="card">
+      <div class="badge badge-info">✅ Resultados Reales</div>
+      <h3>Ingresar tiempos oficiales</h3>
+      <div class="real-input-row">
+        <div class="input-group">
+          <label class="input-label swim-color">🏊 Fer · Natación</label>
+          <input class="time-input" id="real-swim" type="text" placeholder="00:00:00" oninput="calcReal()">
+        </div>
+        <div class="input-group">
+          <label class="input-label bike-color">🚴 Maxi · Ciclismo</label>
+          <input class="time-input" id="real-bike" type="text" placeholder="00:00:00" oninput="calcReal()">
+        </div>
+        <div class="input-group">
+          <label class="input-label run-color">🏃 Vicente · Running</label>
+          <input class="time-input" id="real-run" type="text" placeholder="00:00:00" oninput="calcReal()">
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="comparison-section" style="display:none">
+      <div class="badge badge-info">📊 Comparación</div>
+      <h3 style="margin-bottom:1.5rem">Prode vs Real vs Media</h3>
+
+      <!-- Swim -->
+      <div style="margin-bottom:1.5rem">
+        <div class="comp-heading">
+          <span class="comp-dot" style="background:var(--swim)"></span>
+          <strong>Natación · Fer</strong>
+        </div>
+        <div class="comp-bar-wrap">
+          <div class="comp-bar-label-row"><span>Prode</span><span id="cmp-swim-prode">--</span></div>
+          <div class="comp-bar-track"><div class="comp-bar-fill bar-prode" id="bar-swim-prode" style="width:0%"></div></div>
+        </div>
+        <div class="comp-bar-wrap">
+          <div class="comp-bar-label-row"><span>Real</span><span id="cmp-swim-real">--</span></div>
+          <div class="comp-bar-track"><div class="comp-bar-fill bar-real" id="bar-swim-real" style="width:0%"></div></div>
+        </div>
+        <div class="comp-bar-wrap">
+          <div class="comp-bar-label-row"><span>Media general</span><span>00:38:00</span></div>
+          <div class="comp-bar-track"><div class="comp-bar-fill bar-avg" id="bar-swim-avg" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <!-- Bike -->
+      <div style="margin-bottom:1.5rem">
+        <div class="comp-heading">
+          <span class="comp-dot" style="background:var(--bike)"></span>
+          <strong>Ciclismo · Maxi</strong>
+        </div>
+        <div class="comp-bar-wrap">
+          <div class="comp-bar-label-row"><span>Prode</span><span id="cmp-bike-prode">--</span></div>
+          <div class="comp-bar-track"><div class="comp-bar-fill bar-prode" id="bar-bike-prode" style="width:0%"></div></div>
+        </div>
+        <div class="comp-bar-wrap">
+          <div class="comp-bar-label-row"><span>Real</span><span id="cmp-bike-real">--</span></div>
+          <div class="comp-bar-track"><div class="comp-bar-fill bar-real" id="bar-bike-real" style="width:0%"></div></div>
+        </div>
+        <div class="comp-bar-wrap">
+          <div class="comp-bar-label-row"><span>Media general</span><span>02:55:00</span></div>
+          <div class="comp-bar-track"><div class="comp-bar-fill bar-avg" id="bar-bike-avg" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <!-- Run -->
+      <div style="margin-bottom:1.5rem">
+        <div class="comp-heading">
+          <span class="comp-dot" style="background:var(--run)"></span>
+          <strong>Running · Vicente</strong>
+        </div>
+        <div class="comp-bar-wrap">
+          <div class="comp-bar-label-row"><span>Prode</span><span id="cmp-run-prode">--</span></div>
+          <div class="comp-bar-track"><div class="comp-bar-fill bar-prode" id="bar-run-prode" style="width:0%"></div></div>
+        </div>
+        <div class="comp-bar-wrap">
+          <div class="comp-bar-label-row"><span>Real</span><span id="cmp-run-real">--</span></div>
+          <div class="comp-bar-track"><div class="comp-bar-fill bar-real" id="bar-run-real" style="width:0%"></div></div>
+        </div>
+        <div class="comp-bar-wrap">
+          <div class="comp-bar-label-row"><span>Media general</span><span>02:10:00</span></div>
+          <div class="comp-bar-track"><div class="comp-bar-fill bar-avg" id="bar-run-avg" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <!-- Total -->
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-top:1.5rem;text-align:center">
+        <div>
+          <div style="font-size:0.65rem;font-family:'Space Mono',monospace;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem">PRODE TOTAL</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--accent);opacity:0.7" id="total-prode-disp">--:--:--</div>
+        </div>
+        <div>
+          <div style="font-size:0.65rem;font-family:'Space Mono',monospace;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem">REAL TOTAL</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--accent3)" id="total-real-disp">--:--:--</div>
+        </div>
+        <div>
+          <div style="font-size:0.65rem;font-family:'Space Mono',monospace;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem">MEDIA RELAY</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--gold)">05:51:00</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOTOS -->
+<div class="section" id="section-fotos">
+  <div class="container">
+    <div class="section-title">FOTOS</div>
+    <div class="section-sub">El álbum del equipo · Las fotos quedan guardadas en tu navegador</div>
+
+    <div style="display:flex;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap">
+      <button class="upload-btn" onclick="document.getElementById('foto-input').click()">
+        + Subir fotos
+      </button>
+      <button class="upload-btn upload-btn-ghost" onclick="clearFotos()">
+        Borrar todas
+      </button>
+      <input type="file" id="foto-input" multiple accept="image/*" style="display:none" onchange="handleFotos(event)">
+    </div>
+
+    <div id="foto-container">
+      <div class="foto-empty" id="foto-empty">
+        <div class="foto-empty-icon">📸</div>
+        <p>Todavía no hay fotos.<br>Subí las del entrenamiento, la previa y la llegada a la meta.</p>
+      </div>
+      <div class="foto-grid" id="foto-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL FOTO -->
+<div class="modal-overlay" id="foto-modal" onclick="closeModal(event)">
+  <button class="modal-close" onclick="document.getElementById('foto-modal').classList.remove('open')">✕</button>
+  <img class="modal-img" id="modal-img" src="" alt="">
+</div>
+
+<script>
+// ─── NAV ───────────────────────────────────────────
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('section-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ─── COUNTDOWN ────────────────────────────────────
+// Next Ironman PDE: March 8, 2027 (estimated)
+const raceDate = new Date('2027-03-08T07:00:00-03:00');
+
+function updateCountdown() {
+  const now = new Date();
+  const diff = raceDate - now;
+  if (diff <= 0) {
+    document.getElementById('cd-days').textContent = '¡YA!';
+    return;
+  }
+  const days  = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const mins  = Math.floor((diff % 3600000) / 60000);
+  const secs  = Math.floor((diff % 60000) / 1000);
+  document.getElementById('cd-days').textContent  = String(days).padStart(2,'0');
+  document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+  document.getElementById('cd-mins').textContent  = String(mins).padStart(2,'0');
+  document.getElementById('cd-secs').textContent  = String(secs).padStart(2,'0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// ─── TIME HELPERS ─────────────────────────────────
+function parseTime(str) {
+  if (!str) return null;
+  const parts = str.split(':').map(Number);
+  if (parts.length === 3) return parts[0]*3600 + parts[1]*60 + parts[2];
+  if (parts.length === 2) return parts[0]*60 + parts[1];
+  return null;
+}
+function formatTime(secs) {
+  if (secs == null || isNaN(secs)) return '--:--:--';
+  const h = Math.floor(secs/3600);
+  const m = Math.floor((secs%3600)/60);
+  const s = secs%60;
+  return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+
+// ─── PRODE ────────────────────────────────────────
+function calcProde() {
+  const swim = parseTime(document.getElementById('p-swim').value);
+  const bike = parseTime(document.getElementById('p-bike').value);
+  const run  = parseTime(document.getElementById('p-run').value);
+
+  document.getElementById('r-swim').textContent = formatTime(swim);
+  document.getElementById('r-bike').textContent = formatTime(bike);
+  document.getElementById('r-run').textContent  = formatTime(run);
+
+  if (swim != null && bike != null && run != null) {
+    const total = swim + bike + run + 480; // +8 min transiciones
+    document.getElementById('r-total').textContent = formatTime(total);
+  } else {
+    document.getElementById('r-total').textContent = '--:--:--';
+  }
+
+  // Sync to comparison
+  calcReal();
+}
+
+// ─── POST CARRERA ─────────────────────────────────
+const AVGS = { swim: 2280, bike: 10500, run: 7800 }; // en segundos
+const MAXS = { swim: 3600, bike: 13500, run: 9600 };  // para escalar barras
+
+function calcReal() {
+  const swimP = parseTime(document.getElementById('p-swim')?.value);
+  const bikeP = parseTime(document.getElementById('p-bike')?.value);
+  const runP  = parseTime(document.getElementById('p-run')?.value);
+  const swimR = parseTime(document.getElementById('real-swim').value);
+  const bikeR = parseTime(document.getElementById('real-bike').value);
+  const runR  = parseTime(document.getElementById('real-run').value);
+
+  const hasReal = swimR != null || bikeR != null || runR != null;
+  document.getElementById('comparison-section').style.display = hasReal ? 'block' : 'none';
+
+  if (!hasReal) return;
+
+  // Bar helper
+  function setBar(id, val, max) {
+    const pct = Math.min(100, Math.round((val / max) * 100));
+    document.getElementById(id).style.width = pct + '%';
+  }
+
+  if (swimP != null) {
+    document.getElementById('cmp-swim-prode').textContent = formatTime(swimP);
+    setBar('bar-swim-prode', swimP, MAXS.swim);
+  }
+  if (swimR != null) {
+    document.getElementById('cmp-swim-real').textContent = formatTime(swimR);
+    setBar('bar-swim-real', swimR, MAXS.swim);
+  }
+  setBar('bar-swim-avg', AVGS.swim, MAXS.swim);
+
+  if (bikeP != null) {
+    document.getElementById('cmp-bike-prode').textContent = formatTime(bikeP);
+    setBar('bar-bike-prode', bikeP, MAXS.bike);
+  }
+  if (bikeR != null) {
+    document.getElementById('cmp-bike-real').textContent = formatTime(bikeR);
+    setBar('bar-bike-real', bikeR, MAXS.bike);
+  }
+  setBar('bar-bike-avg', AVGS.bike, MAXS.bike);
+
+  if (runP != null) {
+    document.getElementById('cmp-run-prode').textContent = formatTime(runP);
+    setBar('bar-run-prode', runP, MAXS.run);
+  }
+  if (runR != null) {
+    document.getElementById('cmp-run-real').textContent = formatTime(runR);
+    setBar('bar-run-real', runR, MAXS.run);
+  }
+  setBar('bar-run-avg', AVGS.run, MAXS.run);
+
+  // Totals
+  if (swimP != null && bikeP != null && runP != null)
+    document.getElementById('total-prode-disp').textContent = formatTime(swimP + bikeP + runP + 480);
+  if (swimR != null && bikeR != null && runR != null)
+    document.getElementById('total-real-disp').textContent = formatTime(swimR + bikeR + runR + 480);
+}
+
+// ─── FOTOS (localStorage) ─────────────────────────
+let photos = [];
+try { photos = JSON.parse(localStorage.getItem('ironman-photos') || '[]'); } catch(e) {}
+
+function savePhotos() {
+  try { localStorage.setItem('ironman-photos', JSON.stringify(photos)); } catch(e) {}
+}
+
+function renderFotos() {
+  const grid = document.getElementById('foto-grid');
+  const empty = document.getElementById('foto-empty');
+  grid.innerHTML = '';
+  if (photos.length === 0) {
+    empty.style.display = 'block';
+    grid.style.display = 'none';
+    return;
+  }
+  empty.style.display = 'none';
+  grid.style.display = 'grid';
+  photos.forEach((ph, i) => {
+    const div = document.createElement('div');
+    div.className = 'foto-item';
+    div.innerHTML = `
+      <img src="${ph.data}" alt="${ph.name}" onclick="openModal('${ph.data}')">
+      <div class="foto-caption">${ph.name}</div>
+      <button class="foto-del" onclick="deletePhoto(${i},event)">✕</button>
+    `;
+    grid.appendChild(div);
+  });
+}
+
+function handleFotos(event) {
+  const files = Array.from(event.target.files);
+  let loaded = 0;
+  files.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      photos.push({ name: file.name, data: e.target.result });
+      loaded++;
+      if (loaded === files.length) {
+        savePhotos();
+        renderFotos();
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+  event.target.value = '';
+}
+
+function deletePhoto(i, e) {
+  e.stopPropagation();
+  photos.splice(i, 1);
+  savePhotos();
+  renderFotos();
+}
+
+function clearFotos() {
+  if (!confirm('¿Borrar todas las fotos?')) return;
+  photos = [];
+  savePhotos();
+  renderFotos();
+}
+
+function openModal(src) {
+  document.getElementById('modal-img').src = src;
+  document.getElementById('foto-modal').classList.add('open');
+}
+function closeModal(e) {
+  if (e.target === document.getElementById('foto-modal'))
+    document.getElementById('foto-modal').classList.remove('open');
+}
+
+renderFotos();
+</script>
+</body>
+</html>
